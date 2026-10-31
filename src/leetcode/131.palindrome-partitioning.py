@@ -35,10 +35,12 @@ class Solution:
                     t.pop()
 
         n = len(s)
-        f = [[True] * n for _ in range(n)]
+        f = [[False] * n for _ in range(n)]
+        print(f)
         for i in range(n - 1, -1, -1):
+            f[i][i] = True
             for j in range(i + 1, n):
-                f[i][j] = s[i] == s[j] and f[i + 1][j - 1]
+                f[i][j] = s[i] == s[j] and (j == i + 1 or f[i + 1][j - 1])
         ans = []
         t = []
         dfs(0)
@@ -48,5 +50,6 @@ class Solution:
 
 if __name__ == "__main__":
     s = "cdd"
+    s = "ababababababababababababcbabababababababababababa"
     solution = Solution()
-    print(solution.partition(s))
+    print(solution.partition_dp(s))
